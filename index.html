@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Stock Copilot</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="主导航">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M5 18V8m7 10V4m7 14v-7" />
+              <path d="M4 18h16" />
+            </svg>
+          </div>
+          <div>
+            <strong>AI Stock Copilot</strong>
+            <span>我的 AI 投资教练</span>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <a href="#stock" class="nav-item active" data-view-link="stock">
+            <span class="icon" data-icon="search"></span>
+            股票分析
+          </a>
+          <a href="#watchlist" class="nav-item" data-view-link="watchlist">
+            <span class="icon" data-icon="eye"></span>
+            观察池
+          </a>
+          <a href="#plan" class="nav-item" data-view-link="plan">
+            <span class="icon" data-icon="clipboard"></span>
+            交易计划
+          </a>
+          <a href="#trades" class="nav-item" data-view-link="trades">
+            <span class="icon" data-icon="journal"></span>
+            交易记录
+          </a>
+        </nav>
+
+        <div class="guardrail">
+          <span class="icon" data-icon="shield"></span>
+          <p>买入前先写理由，卖出后再做复盘。这里不提供自动交易或收益承诺。</p>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">A 股投研工作台</p>
+            <h1>买前冷静分析，买后认真复盘</h1>
+          </div>
+          <div class="market-strip" aria-label="市场概览">
+            <div>
+              <span>上证指数</span>
+              <strong class="up">+0.72%</strong>
+            </div>
+            <div>
+              <span>创业板指</span>
+              <strong class="down">-0.18%</strong>
+            </div>
+            <div>
+              <span>情绪温度</span>
+              <strong>62</strong>
+            </div>
+          </div>
+        </header>
+
+        <section id="stock" class="view active" data-view="stock">
+          <div class="panel hero-panel">
+            <div class="hero-copy">
+              <p class="eyebrow">股票分析</p>
+              <h2>输入股票代码或名称，让 AI 先帮你拆解风险和买入条件。</h2>
+              <form class="search-box" id="stockForm">
+                <label for="stockInput">股票代码 / 股票名称</label>
+                <div class="search-row">
+                  <input id="stockInput" type="text" value="宁德时代" placeholder="例如：300750、贵州茅台" />
+                  <button type="submit">
+                    <span class="icon" data-icon="spark"></span>
+                    分析
+                  </button>
+                </div>
+              </form>
+            </div>
+            <img class="hero-visual" src="./assets/market-visual.svg" alt="AI Stock Copilot 市场分析界面示意图" />
+          </div>
+
+          <div class="stock-layout">
+            <section class="analysis-panel" aria-live="polite">
+              <div class="stock-title">
+                <div>
+                  <span id="stockCode">300750</span>
+                  <h3 id="stockName">宁德时代</h3>
+                </div>
+                <button class="ghost-button" id="addWatch">
+                  <span class="icon" data-icon="plus"></span>
+                  加入观察池
+                </button>
+              </div>
+
+              <div class="metrics-grid">
+                <div class="metric">
+                  <span>AI 信心</span>
+                  <strong id="confidence">76</strong>
+                </div>
+                <div class="metric">
+                  <span>估值温度</span>
+                  <strong id="valuation">偏高</strong>
+                </div>
+                <div class="metric">
+                  <span>技术状态</span>
+                  <strong id="trend">震荡偏强</strong>
+                </div>
+              </div>
+
+              <div class="answer-grid" id="analysisCards"></div>
+            </section>
+
+            <aside class="coach-panel">
+              <div class="coach-header">
+                <span class="icon" data-icon="bot"></span>
+                <div>
+                  <strong>AI 小白版总结</strong>
+                  <span>先问风险，再谈机会</span>
+                </div>
+              </div>
+              <p id="plainSummary">宁德时代是新能源电池龙头，但股价常受行业价格战、海外政策和估值变化影响。如果想买，最好等业绩改善和放量突破同时出现，不要因为一天大涨就追进去。</p>
+              <div class="signal-box">
+                <strong>买入前等待信号</strong>
+                <ul id="signalList">
+                  <li>回调后不破关键均线</li>
+                  <li>成交量温和放大</li>
+                  <li>行业价格战缓和</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="watchlist" class="view" data-view="watchlist">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">我的观察池</p>
+              <h2>把想看的股票放在一起，每天只看该看的信号。</h2>
+            </div>
+            <button class="primary-button" id="clearWatch">清空模拟数据</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>股票</th>
+                  <th>行业</th>
+                  <th>当前状态</th>
+                  <th>关注理由</th>
+                  <th>AI 风险提醒</th>
+                  <th>标签</th>
+                </tr>
+              </thead>
+              <tbody id="watchRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="plan" class="view" data-view="plan">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">交易计划</p>
+              <h2>想买之前，先把计划写清楚。</h2>
+            </div>
+          </div>
+          <form class="plan-grid" id="planForm">
+            <label>
+              股票名称
+              <input name="name" value="贵州茅台" />
+            </label>
+            <label>
+              股票代码
+              <input name="code" value="600519" />
+            </label>
+            <label class="wide">
+              我为什么想买？
+              <textarea name="reason">公司长期盈利能力强，最近调整后想分批观察。</textarea>
+            </label>
+            <label>
+              类型
+              <select name="horizon">
+                <option>中线</option>
+                <option>短线</option>
+              </select>
+            </label>
+            <label>
+              计划买入价格
+              <input name="price" value="1480" />
+            </label>
+            <label>
+              计划买入仓位
+              <input name="position" value="20%" />
+            </label>
+            <label>
+              最大可接受亏损
+              <input name="loss" value="8%" />
+            </label>
+            <label>
+              止损条件
+              <input name="stopLoss" value="跌破前低并放量" />
+            </label>
+            <label>
+              止盈条件
+              <input name="takeProfit" value="估值回到高位或上涨 20%" />
+            </label>
+            <label class="wide">
+              明天跌 5%，我怎么办？
+              <textarea name="downPlan">不立刻补仓，先确认是否跌破计划条件。</textarea>
+            </label>
+            <label class="wide">
+              明天涨 10%，我怎么办？
+              <textarea name="upPlan">不追涨，等待回踩或放弃。</textarea>
+            </label>
+            <button class="primary-button wide" type="submit">
+              <span class="icon" data-icon="check"></span>
+              让 AI 检查这笔交易
+            </button>
+          </form>
+          <div class="plan-result" id="planResult">
+            <strong>AI 检查结果</strong>
+            <p>计划较完整，仓位相对克制。需要补充“如果基本面变差如何退出”，避免只用价格作为唯一依据。</p>
+          </div>
+        </section>
+
+        <section id="trades" class="view" data-view="trades">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">交易记录</p>
+              <h2>记录每一次买卖，复盘是否执行原计划。</h2>
+            </div>
+            <button class="primary-button" id="addTrade">
+              <span class="icon" data-icon="plus"></span>
+              添加模拟交易
+            </button>
+          </div>
+          <div class="trade-list" id="tradeList"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+    <script>
+      window.setTimeout(function () {
+        if (window.aiStockCopilotReady) return;
+
+        var stockData = {
+          "宁德时代": {
+            code: "300750",
+            name: "宁德时代",
+            confidence: "76",
+            valuation: "偏高",
+            trend: "震荡偏强",
+            summary: "宁德时代是新能源电池龙头，但股价常受行业价格战、海外政策和估值变化影响。如果想买，最好等业绩改善和放量突破同时出现，不要因为一天大涨就追进去。",
+            signals: ["回调后不破关键均线", "成交量温和放大", "行业价格战缓和"],
+            cards: [
+              ["公司简介", "全球动力电池与储能电池龙头，客户覆盖主流新能源车企和储能项目。"],
+              ["主营业务", "主要靠动力电池、储能系统和电池材料相关业务赚钱。"],
+              ["基本面分析", "收入规模大，但需要继续观察毛利率、订单增速和行业竞争变化。"],
+              ["估值分析", "龙头溢价仍在，估值不算便宜，更适合等待安全边际。"],
+              ["技术面分析", "短期震荡偏强，若放量站上压力位，趋势确认度会更高。"],
+              ["近期风险", "新能源需求波动、价格战、海外贸易政策和汇率都会影响市场预期。"]
+            ]
+          },
+          "贵州茅台": {
+            code: "600519",
+            name: "贵州茅台",
+            confidence: "81",
+            valuation: "中性偏贵",
+            trend: "低位修复",
+            summary: "贵州茅台的核心优势是品牌、渠道和现金流，但它不是低波动存款。买入前要看批价是否稳定、业绩是否持续增长，以及估值是否给到足够余地。",
+            signals: ["批价企稳", "分红预期清晰", "估值回到可接受区间"],
+            cards: [
+              ["公司简介", "中国高端白酒龙头，拥有强品牌壁垒和稳定现金流。"],
+              ["主营业务", "主要收入来自茅台酒及系列酒销售，经销和直销渠道共同贡献收入。"],
+              ["基本面分析", "盈利能力强，但增长速度会受消费环境和高端白酒需求影响。"],
+              ["估值分析", "长期优质资产通常不便宜，适合用分批和估值区间管理买点。"],
+              ["技术面分析", "处于修复观察阶段，确认反转前不宜一次性重仓。"],
+              ["近期风险", "批价下行、消费走弱、渠道库存压力是需要重点跟踪的风险。"]
+            ]
+          }
+        };
+        stockData["300750"] = stockData["宁德时代"];
+        stockData["600519"] = stockData["贵州茅台"];
+
+        function showView(target) {
+          document.querySelectorAll("[data-view-link]").forEach(function (link) {
+            link.classList.toggle("active", link.getAttribute("data-view-link") === target);
+          });
+          document.querySelectorAll("[data-view]").forEach(function (view) {
+            view.classList.toggle("active", view.getAttribute("data-view") === target);
+          });
+        }
+
+        function renderStock(stock) {
+          document.querySelector("#stockCode").textContent = stock.code;
+          document.querySelector("#stockName").textContent = stock.name;
+          document.querySelector("#confidence").textContent = stock.confidence;
+          document.querySelector("#valuation").textContent = stock.valuation;
+          document.querySelector("#trend").textContent = stock.trend;
+          document.querySelector("#plainSummary").textContent = stock.summary;
+          document.querySelector("#signalList").innerHTML = stock.signals.map(function (signal) {
+            return "<li>" + signal + "</li>";
+          }).join("");
+          document.querySelector("#analysisCards").innerHTML = stock.cards.map(function (card) {
+            return '<article class="answer-card"><strong>' + card[0] + '</strong><p>' + card[1] + '</p></article>';
+          }).join("");
+        }
+
+        document.querySelectorAll("[data-view-link]").forEach(function (link) {
+          link.addEventListener("click", function (event) {
+            event.preventDefault();
+            showView(link.getAttribute("data-view-link"));
+          });
+        });
+
+        document.querySelector("#stockForm").addEventListener("submit", function (event) {
+          event.preventDefault();
+          var value = document.querySelector("#stockInput").value.trim();
+          renderStock(stockData[value] || stockData["宁德时代"]);
+        });
+
+        document.querySelector("#addWatch").addEventListener("click", function () {
+          showView("watchlist");
+        });
+
+        document.querySelector("#clearWatch").addEventListener("click", function () {
+          document.querySelector("#watchRows").innerHTML = '<tr><td colspan="6">观察池已清空，可以从股票分析页重新加入。</td></tr>';
+        });
+
+        document.querySelector("#planForm").addEventListener("submit", function (event) {
+          event.preventDefault();
+          document.querySelector("#planResult").innerHTML = '<strong>AI 检查结果</strong><p>计划较完整，仓位相对克制。需要补充“如果基本面变差如何退出”，避免只用价格作为唯一依据。</p>';
+        });
+
+        document.querySelector("#addTrade").addEventListener("click", function () {
+          document.querySelector("#tradeList").insertAdjacentHTML("afterbegin", '<article class="trade-card"><header><div><span>600519</span><h3>贵州茅台</h3></div><span class="badge">持仓中</span></header><dl><div><dt>买入价</dt><dd>1480.00</dd></div><div><dt>卖出价</dt><dd>-</dd></div><div><dt>最终盈亏</dt><dd class="up">+1.6%</dd></div><div><dt>计划执行</dt><dd>按计划分批</dd></div></dl></article>');
+        });
+      }, 0);
+    </script>
+  </body>
+</html>

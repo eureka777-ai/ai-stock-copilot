@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" role="img" aria-label="AI Stock Copilot 市场分析界面">
+  <defs>
+    <linearGradient id="screen" x1="90" y1="20" x2="650" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f5f5f7"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#5ac8fa"/>
+      <stop offset="1" stop-color="#0071e3"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#000000" flood-opacity=".12"/>
+    </filter>
+  </defs>
+  <rect width="760" height="520" rx="42" fill="#f5f5f7"/>
+  <circle cx="604" cy="104" r="132" fill="#0071e3" opacity=".11"/>
+  <circle cx="154" cy="430" r="96" fill="#34c759" opacity=".10"/>
+  <g filter="url(#shadow)">
+    <rect x="46" y="38" width="668" height="438" rx="34" fill="url(#screen)" stroke="#ffffff"/>
+  </g>
+  <rect x="78" y="76" width="146" height="368" rx="26" fill="#ffffff" stroke="#e5e5ea"/>
+  <circle cx="112" cy="114" r="17" fill="url(#blue)"/>
+  <rect x="140" y="105" width="48" height="8" rx="4" fill="#1d1d1f"/>
+  <rect x="102" y="154" width="98" height="34" rx="17" fill="#0071e3"/>
+  <rect x="102" y="214" width="76" height="10" rx="5" fill="#c7c7cc"/>
+  <rect x="102" y="250" width="94" height="10" rx="5" fill="#c7c7cc"/>
+  <rect x="102" y="286" width="70" height="10" rx="5" fill="#c7c7cc"/>
+  <rect x="258" y="78" width="176" height="92" rx="24" fill="#ffffff" stroke="#e5e5ea"/>
+  <rect x="458" y="78" width="210" height="92" rx="24" fill="#ffffff" stroke="#e5e5ea"/>
+  <rect x="286" y="104" width="68" height="9" rx="4.5" fill="#86868b"/>
+  <rect x="286" y="130" width="102" height="20" rx="10" fill="#34c759"/>
+  <rect x="486" y="104" width="88" height="9" rx="4.5" fill="#86868b"/>
+  <rect x="486" y="130" width="132" height="20" rx="10" fill="#ff9f0a"/>
+  <rect x="258" y="198" width="410" height="154" rx="26" fill="#ffffff" stroke="#e5e5ea"/>
+  <path d="M292 306C334 270 365 286 402 252C439 218 470 238 506 204C545 168 586 202 634 178" fill="none" stroke="url(#blue)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M292 322C344 314 368 328 412 300C454 273 488 286 526 260C562 235 594 242 634 224" fill="none" stroke="#34c759" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+  <circle cx="634" cy="178" r="11" fill="#0071e3"/>
+  <rect x="258" y="378" width="120" height="62" rx="22" fill="#ffffff" stroke="#e5e5ea"/>
+  <rect x="404" y="378" width="120" height="62" rx="22" fill="#ffffff" stroke="#e5e5ea"/>
+  <rect x="550" y="378" width="118" height="62" rx="22" fill="#ffffff" stroke="#e5e5ea"/>
+  <rect x="286" y="402" width="58" height="10" rx="5" fill="#0071e3"/>
+  <rect x="432" y="402" width="58" height="10" rx="5" fill="#34c759"/>
+  <rect x="578" y="402" width="58" height="10" rx="5" fill="#ff3b30"/>
+</svg>
