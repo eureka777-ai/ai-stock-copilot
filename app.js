@@ -69,6 +69,7 @@ let trades = [
   { name: "中际旭创", code: "300308", status: "已卖出", buy: "112.00", sell: "124.60", pnl: "+11.2%", followed: "提前止盈" },
   { name: "招商银行", code: "600036", status: "计划取消", buy: "34.10", sell: "-", pnl: "0%", followed: "未触发买点" }
 ];
+let isAnalyzing = false;
 
 document.querySelectorAll(".icon").forEach((item) => {
   item.innerHTML = icons[item.dataset.icon] || "";
@@ -96,6 +97,42 @@ function renderStock(stock) {
   document.querySelector("#analysisCards").innerHTML = stock.cards
     .map(([title, body]) => `<article class="answer-card"><strong>${title}</strong><p>${body}</p></article>`)
     .join("");
+}
+
+function renderAnalyzing(query) {
+  document.querySelector("#stockCode").textContent = "AI";
+  document.querySelector("#stockName").textContent = query;
+  document.querySelector("#confidence").textContent = "--";
+  document.querySelector("#valuation").textContent = "分析中";
+  document.querySelector("#trend").textContent = "分析中";
+  document.querySelector("#plainSummary").textContent = "AI 正在生成分析。第一版暂未接入实时行情和公告数据，结果会更像投研思路整理，不是买卖建议。";
+  document.querySelector("#signalList").innerHTML = "<li>等待 AI 返回分析</li><li>不要把单次分析当成买卖依据</li><li>买前先写交易计划</li>";
+  document.querySelector("#analysisCards").innerHTML = [
+    "公司简介",
+    "主营业务",
+    "基本面分析",
+    "估值分析",
+    "技术面分析",
+    "近期风险"
+  ].map((title) => `<article class="answer-card"><strong>${title}</strong><p>正在分析...</p></article>`).join("");
+}
+
+function renderError(query, message) {
+  renderStock({
+    code: "ERROR",
+    name: query,
+    confidence: 0,
+    valuation: "未完成",
+    trend: "未完成",
+    summary: `AI 分析暂时失败：${message}。你可以稍后再试，或先使用模拟分析继续体验。`,
+    signals: ["检查 Vercel 环境变量 OPENAI_API_KEY", "确认部署已更新", "稍后重试"],
+    cards: [
+      ["连接失败", message],
+      ["下一步", "如果 Vercel 已保存 OPENAI_API_KEY，请重新部署一次项目。"],
+      ["安全提醒", "不要把 OpenAI API Key 写进前端代码或提交到 GitHub。"],
+      ["临时方案", "可以先继续使用页面里的模拟数据。"]
+    ]
+  });
 }
 
 function renderWatchlist() {
@@ -132,11 +169,42 @@ function renderTrades() {
   `).join("");
 }
 
-document.querySelector("#stockForm").addEventListener("submit", (event) => {
+document.querySelector("#stockForm").addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (isAnalyzing) return;
   const value = document.querySelector("#stockInput").value.trim();
-  const stock = stockData[value] || stockData["宁德时代"];
-  renderStock(stock);
+  if (!value) return;
+
+  const submitButton = document.querySelector("#stockForm button[type='submit']");
+  isAnalyzing = true;
+  submitButton.disabled = true;
+  submitButton.innerHTML = `${icons.spark} 分析中`;
+  renderAnalyzing(value);
+
+  try {
+    const response = await fetch("/api/analyze", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query: value })
+    });
+    const data = await response.json();
+    if (!response.ok) {
+      throw new Error(data.error || "AI 接口请求失败");
+    }
+    renderStock(data.analysis);
+  } catch (error) {
+    const fallbackStock = stockData[value];
+    if (fallbackStock) {
+      renderStock(fallbackStock);
+      document.querySelector("#plainSummary").textContent = `AI 接口暂时不可用，下面先显示模拟分析。错误信息：${error.message}`;
+    } else {
+      renderError(value, error.message);
+    }
+  } finally {
+    isAnalyzing = false;
+    submitButton.disabled = false;
+    submitButton.innerHTML = `${icons.spark} 分析`;
+  }
 });
 
 document.querySelector("#addWatch").addEventListener("click", () => {
